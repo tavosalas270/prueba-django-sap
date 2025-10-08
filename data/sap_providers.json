@@ -1,0 +1,5 @@
+[
+  { "provider_id": 1, "name": "Amazon", "country": "Colombia" },
+  { "provider_id": 2, "name": "Google", "country": "México" },
+  { "provider_id": 3, "name": "Sony", "country": "Argentina" }
+]
