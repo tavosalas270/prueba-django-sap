@@ -4,6 +4,8 @@ import logging
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework_simplejwt.authentication import JWTAuthentication
 from django.conf import settings
 from .serializers import OrderSerializer
 
@@ -13,13 +15,13 @@ class ProvidersView(APIView):
     """
     API view to fetch providers of sap service.
     """
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:
-            # Get the JSON file
             file_path = os.path.join(settings.BASE_DIR, 'data', 'sap_providers.json')
 
-            # Read the file
             with open(file_path, 'r', encoding='utf-8') as file:
                 providers = json.load(file)
 
@@ -43,6 +45,8 @@ class OrdersView(APIView):
     """
     API view to create purchase orders.
     """
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def post(self, request):
         serializer = OrderSerializer(data=request.data)

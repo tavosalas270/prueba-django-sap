@@ -17,7 +17,7 @@ class OrderSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Order
-        fields = ['id', 'provider_id', 'order_date', 'items']
+        fields = ['id', 'provider_id', 'order_date', 'items', 'user']
 
     def create(self, validated_data):
         items_data = validated_data.pop('items')
