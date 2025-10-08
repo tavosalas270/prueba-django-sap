@@ -1,6 +1,6 @@
 from django.db import models
+from users.models import Users
 
-# Create your models here.
 class Order(models.Model):
     """
     Represents the purchase orders
@@ -13,6 +13,7 @@ class Order(models.Model):
     id = models.BigAutoField(primary_key=True)
     provider_id = models.IntegerField()
     order_date = models.DateField(auto_now_add=True)
+    user = models.ForeignKey(Users, on_delete=models.CASCADE, related_name='orders')
 
     class Meta:
         """
