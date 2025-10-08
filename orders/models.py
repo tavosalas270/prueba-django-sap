@@ -12,7 +12,7 @@ class Order(models.Model):
     """
     id = models.BigAutoField(primary_key=True)
     provider_id = models.IntegerField()
-    order_date = models.DateField()
+    order_date = models.DateField(auto_now_add=True)
 
     class Meta:
         """
@@ -23,7 +23,7 @@ class Order(models.Model):
 
 class OrderItem(models.Model):
     """
-    Represents the purchase orders
+    Represents the items of purchase orders
     
     Attributes:
         id (BigAutoField): The primary key for the OrderItem instance.

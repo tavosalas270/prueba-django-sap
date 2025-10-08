@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import status
 from django.conf import settings
+from .serializers import OrderSerializer
 
 logger = logging.getLogger(__name__)
 
@@ -36,3 +37,18 @@ class ProvidersView(APIView):
         except Exception as e:
             logger.exception(f"Unexpected error fetching SAP providers: {str(e)}")
             return Response({"error": "Unexpected error fetching SAP providers."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+class OrdersView(APIView):
+    """
+    API view to create purchase orders.
+    """
+
+    def post(self, request):
+        serializer = OrderSerializer(data=request.data)
+        if serializer.is_valid():
+            order = serializer.save()
+            logger.info(f"Order {order.id} created")
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        logger.error(f"Order creation failed: {serializer.errors}")
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
