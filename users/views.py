@@ -6,8 +6,10 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from .serializers import RegisterSerializer, LoginSerializer
+import logging
 
-# Create your views here.
+logger = logging.getLogger(__name__)
+
 class RegisterUserView(APIView):
     """
     API to register the users
@@ -17,8 +19,10 @@ class RegisterUserView(APIView):
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
         if serializer.is_valid():
-            serializer.save()
+            user = serializer.save()
+            logger.info(f"New user registered: {user.username} ({user.email})")
             return Response({"message": "User created!"}, status=status.HTTP_201_CREATED)
+        logger.warning(f"User registration failed: {serializer.errors}")
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 
@@ -31,7 +35,10 @@ class LoginUserView(APIView):
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         if serializer.is_valid():
+            identifier = request.data.get('username') or request.data.get('email')
+            logger.info(f"Login successful for: {identifier}")
             return Response(serializer.validated_data, status=status.HTTP_200_OK)
+        logger.warning(f"Login failed: {serializer.errors}")
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 class LogoutView(APIView):
